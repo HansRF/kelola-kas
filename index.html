@@ -1205,22 +1205,12 @@ Hapus
           <li>Gunakan sistem ini secara bertanggung jawab dan profesional.</li>
         </ul>
         <br>
-        <label style="font-size:13px;">
-          <input type="checkbox" id="dontShowAgain">
-          Jangan tampilkan kembali
-        </label>
       </div>
     `,
           icon: "info",
           confirmButtonText: "Saya Memahami",
           confirmButtonColor: "#4f46e5",
           width: 520,
-          preConfirm: () => {
-            const checked = document.getElementById("dontShowAgain").checked;
-            if (checked) {
-              localStorage.setItem("hideSOP", "true");
-            }
-          },
         });
       }
     </script>
