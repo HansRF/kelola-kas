@@ -1190,27 +1190,31 @@ Hapus
     <script>
       function showSOPPopup() {
         Swal.fire({
-          title: "⚠️ SOP Penggunaan Sistem Kas",
+          title: "Pedoman Etika Penggunaan Sistem",
           html: `
-      <div style="text-align:left; font-size:14px;">
+      <div style="text-align:left; font-size:14px; line-height:1.6;">
+        <p>
+          Demi menjaga kenyamanan dan profesionalitas dalam penggunaan sistem, 
+          setiap bendahara diharapkan memperhatikan hal-hal berikut:
+        </p>
         <ul style="padding-left:18px;">
-          <li>🔒 Jaga kerahasiaan password bendahara</li>
-          <li>💰 Pastikan setiap input kas sesuai transaksi nyata</li>
-          <li>🧾 Hindari manipulasi atau input ganda</li>
-          <li>📊 Selalu cek ulang sebelum menyimpan data</li>
-          <li>🚫 Jangan menghapus data tanpa alasan jelas</li>
+          <li>Gunakan bahasa yang sopan, formal, dan tidak mengandung unsur negatif.</li>
+          <li>Hindari penggunaan kata-kata kasar, singkatan tidak baku, atau penulisan yang tidak jelas.</li>
+          <li>Pastikan setiap keterangan yang diinput dapat dipahami oleh seluruh anggota.</li>
+          <li>Periksa kembali penulisan sebelum menyimpan data.</li>
+          <li>Gunakan sistem ini secara bertanggung jawab dan profesional.</li>
         </ul>
         <br>
         <label style="font-size:13px;">
           <input type="checkbox" id="dontShowAgain">
-          Jangan tampilkan lagi
+          Jangan tampilkan kembali
         </label>
       </div>
     `,
           icon: "info",
-          confirmButtonText: "Saya Mengerti",
+          confirmButtonText: "Saya Memahami",
           confirmButtonColor: "#4f46e5",
-          width: 500,
+          width: 520,
           preConfirm: () => {
             const checked = document.getElementById("dontShowAgain").checked;
             if (checked) {
