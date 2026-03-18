@@ -1192,25 +1192,41 @@ Hapus
         Swal.fire({
           title: "Pedoman Etika Penggunaan Sistem",
           html: `
-      <div style="text-align:left; font-size:14px; line-height:1.6;">
-        <p>
-          Demi menjaga kenyamanan dan profesionalitas dalam penggunaan sistem, 
-          setiap bendahara diharapkan memperhatikan hal-hal berikut:
+      <div class="text-left text-sm leading-relaxed sm:text-base">
+        <p class="mb-3">
+          Demi menjaga kenyamanan, keteraturan, dan profesionalitas dalam penggunaan sistem, 
+          setiap bendahara diharapkan untuk mematuhi pedoman berikut:
         </p>
-        <ul style="padding-left:18px;">
+
+        <ul class="list-disc pl-5 space-y-2 mb-3">
           <li>Gunakan bahasa yang sopan, formal, dan tidak mengandung unsur negatif.</li>
-          <li>Hindari penggunaan kata-kata kasar, singkatan tidak baku, atau penulisan yang tidak jelas.</li>
-          <li>Pastikan setiap keterangan yang diinput dapat dipahami oleh seluruh anggota.</li>
-          <li>Periksa kembali penulisan sebelum menyimpan data.</li>
-          <li>Gunakan sistem ini secara bertanggung jawab dan profesional.</li>
+          <li>Hindari penggunaan kata-kata kasar atau tidak baku.</li>
+          <li>Pastikan setiap keterangan mudah dipahami.</li>
+          <li>Periksa kembali sebelum menyimpan data.</li>
+          <li>Gunakan sistem secara bertanggung jawab.</li>
         </ul>
-        <br>
+
+        <p class="text-xs text-slate-500 sm:text-sm">
+          Dengan menggunakan sistem ini, Anda dianggap telah memahami pedoman yang berlaku.
+        </p>
       </div>
     `,
           icon: "info",
           confirmButtonText: "Saya Memahami",
           confirmButtonColor: "#4f46e5",
-          width: 520,
+
+          // 🔥 RESPONSIVE WIDTH
+          width: "90%",
+
+          // 🔥 MAX WIDTH BIAR GA KEGEDEAN DI DESKTOP
+          customClass: {
+            popup: "max-w-lg rounded-2xl",
+          },
+
+          // 🔥 BIAR MOBILE ENAK DI SCROLL
+          didOpen: () => {
+            document.body.style.overflow = "hidden";
+          },
         });
       }
     </script>
