@@ -730,6 +730,15 @@
 
             setTimeout(() => {
               switchView("view-dashboard-admin");
+
+              // 🔥 CEK apakah SOP perlu ditampilkan
+              const hide = localStorage.getItem("hideSOP");
+
+              if (!hide) {
+                setTimeout(() => {
+                  showSOPPopup();
+                }, 500);
+              }
             }, 1200);
           } else {
             Swal.fire({
@@ -1176,6 +1185,39 @@ Hapus
         Swal.fire("Terhapus", "Transaksi berhasil dihapus", "success");
 
         loadPengeluaran();
+      }
+    </script>
+    <script>
+      function showSOPPopup() {
+        Swal.fire({
+          title: "⚠️ SOP Penggunaan Sistem Kas",
+          html: `
+      <div style="text-align:left; font-size:14px;">
+        <ul style="padding-left:18px;">
+          <li>🔒 Jaga kerahasiaan password bendahara</li>
+          <li>💰 Pastikan setiap input kas sesuai transaksi nyata</li>
+          <li>🧾 Hindari manipulasi atau input ganda</li>
+          <li>📊 Selalu cek ulang sebelum menyimpan data</li>
+          <li>🚫 Jangan menghapus data tanpa alasan jelas</li>
+        </ul>
+        <br>
+        <label style="font-size:13px;">
+          <input type="checkbox" id="dontShowAgain">
+          Jangan tampilkan lagi
+        </label>
+      </div>
+    `,
+          icon: "info",
+          confirmButtonText: "Saya Mengerti",
+          confirmButtonColor: "#4f46e5",
+          width: 500,
+          preConfirm: () => {
+            const checked = document.getElementById("dontShowAgain").checked;
+            if (checked) {
+              localStorage.setItem("hideSOP", "true");
+            }
+          },
+        });
       }
     </script>
   </body>
