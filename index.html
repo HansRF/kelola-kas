@@ -79,7 +79,7 @@
           id="user-error"
           class="text-red-500 text-sm hidden mb-4 flex items-center gap-1"
         >
-          <i data-lucide="alert-circle" class="w-4 h-4"></i> NIM tidak
+          <i data-lucide="alert-circle" class="w-4 h-4"></i> No ID tidak
           ditemukan.
         </p>
 
@@ -154,7 +154,7 @@
               NAMA
             </h2>
             <p id="user-nim" class="text-indigo-200 text-sm font-mono mt-1">
-              NIM
+              No ID
             </p>
           </div>
         </div>
@@ -249,7 +249,7 @@
                 type="text"
                 id="search-input"
                 oninput="filterAdminTable()"
-                placeholder="Cari nama/NIM..."
+                placeholder="Cari nama/No ID..."
                 class="w-full pl-9 pr-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
               />
             </div>
@@ -369,7 +369,7 @@
               <input
                 id="input-nim"
                 type="text"
-                placeholder="NIM"
+                placeholder="ID"
                 class="border p-2 rounded w-full"
               />
 
@@ -645,8 +645,8 @@
         if (!record) {
           Swal.fire({
             icon: "error",
-            title: "NIM Tidak Ditemukan",
-            text: "Pastikan NIM yang dimasukkan benar.",
+            title: "No ID Tidak Ditemukan",
+            text: "Pastikan No ID yang dimasukkan benar.",
             confirmButtonColor: "#4f46e5",
           });
           return;
@@ -763,7 +763,7 @@
         let html = `
 <tr>
 <th class="p-4 bg-slate-100 border-b">No</th>
-<th class="p-4 bg-slate-100 border-b">NIM</th>
+<th class="p-4 bg-slate-100 border-b">ID</th>
 <th class="p-4 bg-slate-100 border-b">Nama</th>
 `;
 
@@ -891,7 +891,7 @@ onchange="updateKas('${row.id}','${bulan}',this.value)"
           Swal.fire({
             icon: "warning",
             title: "Data belum lengkap",
-            text: "Nama dan NIM harus diisi",
+            text: "Nama dan No ID harus diisi",
           });
           return;
         }
@@ -901,8 +901,8 @@ onchange="updateKas('${row.id}','${bulan}',this.value)"
         if (sudahAda) {
           Swal.fire({
             icon: "warning",
-            title: "NIM sudah ada",
-            text: "Anggota dengan NIM ini sudah terdaftar",
+            title: "No ID sudah ada",
+            text: "Anggota dengan No ID ini sudah terdaftar",
           });
           return;
         }
