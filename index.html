@@ -10,7 +10,7 @@
     <link href="style.css" rel="stylesheet" />
   </head>
   <body class="text-slate-800 min-h-screen flex flex-col relative">
-    <!-- VIEW 1: LANDING PAGE -->
+ 
     <div id="view-landing" class="flex-1 flex items-center justify-center p-4">
       <div class="w-full max-w-md glass-card p-8 rounded-2xl text-center">
         <div
@@ -532,6 +532,12 @@
         deleteDoc,
       } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
       const firebaseConfig = {
         apiKey: "AIzaSyBSDtwleHqhoRXdx69zg_ShJsVMEZss_Qk",
         authDomain: "kas-contoh.firebaseapp.com",
@@ -543,7 +549,11 @@
 
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
+      const auth = getAuth(app);
 
+      window.auth = auth;
+      window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+      window.signOut = signOut;
       window.db = db;
       window.collection = collection;
       window.getDocs = getDocs;
@@ -701,60 +711,39 @@
       }
 
       async function loginAdmin() {
-        const pinInput = document.getElementById("pin-input").value;
+        const email = "admin@kas.com";
+        const password = document.getElementById("pin-input").value;
 
         try {
-          const ref = doc(db, "admin", "bendahara");
-          const snap = await getDoc(ref);
+          await signInWithEmailAndPassword(auth, email, password);
 
-          if (!snap.exists()) {
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: "Data admin tidak ditemukan",
-            });
-            return;
-          }
+          Swal.fire({
+            icon: "success",
+            title: "Login Berhasil",
+            text: "Selamat datang Bendahara",
+            timer: 1200,
+            showConfirmButton: false,
+          });
 
-          const data = snap.data();
-          const pinFirebase = data.pin;
+          setTimeout(() => {
+            switchView("view-dashboard-admin");
 
-          if (pinInput === pinFirebase) {
-            Swal.fire({
-              icon: "success",
-              title: "Login Berhasil",
-              text: "Selamat datang Bendahara",
-              timer: 1200,
-              showConfirmButton: false,
-            });
+            const hide = localStorage.getItem("hideSOP");
 
-            setTimeout(() => {
-              switchView("view-dashboard-admin");
-
-              // 🔥 CEK apakah SOP perlu ditampilkan
-              const hide = localStorage.getItem("hideSOP");
-
-              if (!hide) {
-                setTimeout(() => {
-                  showSOPPopup();
-                }, 500);
-              }
-            }, 1200);
-          } else {
-            Swal.fire({
-              icon: "error",
-              title: "Password Salah",
-              text: "Silakan coba lagi.",
-            });
-            document.getElementById("pin-input").value = "";
-          }
+            if (!hide) {
+              setTimeout(() => {
+                showSOPPopup();
+              }, 500);
+            }
+          }, 1200);
         } catch (err) {
-          console.error(err);
           Swal.fire({
             icon: "error",
-            title: "Login Gagal",
-            text: "Tidak bisa memverifikasi admin",
+            title: "Password Salah",
+            text: "Silakan coba lagi.",
           });
+
+          document.getElementById("pin-input").value = "";
         }
       }
       function buildAdminHeaders() {
