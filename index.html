@@ -270,7 +270,7 @@
         >
           <button
             onclick="switchAdminPage('dashboard')"
-            class="admin-nav text-blue-600 flex items-center gap-2"
+            class="admin-nav active text-purple-700 flex items-center gap-2"
           >
             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
             Dashboard
@@ -278,7 +278,7 @@
 
           <button
             onclick="switchAdminPage('pemasukan')"
-            class="admin-nav flex items-center gap-2 text-slate-600 hover:text-blue-600"
+            class="admin-nav flex items-center gap-2 text-slate-600"
           >
             <i data-lucide="arrow-down-circle" class="w-4 h-4"></i>
             Pemasukan
@@ -286,7 +286,7 @@
 
           <button
             onclick="switchAdminPage('pengeluaran')"
-            class="admin-nav flex items-center gap-2 text-slate-600 hover:text-blue-600"
+            class="admin-nav flex items-center gap-2 text-slate-600"
           >
             <i data-lucide="arrow-up-circle" class="w-4 h-4"></i>
             Pengeluaran
@@ -657,7 +657,7 @@
             icon: "error",
             title: "No ID Tidak Ditemukan",
             text: "Pastikan No ID yang dimasukkan benar.",
-            confirmButtonColor: "#4f46e5",
+            confirmButtonColor: "#7c3aed",
           });
           return;
         }
@@ -761,7 +761,7 @@
         });
 
         html += `
-<th class="p-4 bg-blue-50 border-b text-right">Terkumpul</th>
+<th class="p-4 bg-purple-50 border-b border-purple-100 text-right text-purple-800">Terkumpul</th>
 <th class="p-4 bg-red-50 border-b text-right">Nunggak</th>
 </tr>
 `;
@@ -821,7 +821,7 @@ onchange="updateKas('${row.id}','${bulan}',this.value)"
           globalNunggak += personalNunggak;
 
           html += `
-<td class="p-4 text-right font-bold text-blue-600">${formatRp(
+<td class="p-4 text-right font-bold text-purple-700">${formatRp(
             personalBayar,
           )}</td>
 <td class="p-4 text-right font-bold text-red-600">${formatRp(
@@ -964,6 +964,8 @@ onchange="updateKas('${row.id}','${bulan}',this.value)"
 
         document.querySelectorAll(".admin-nav").forEach((btn) => {
           btn.classList.remove("text-blue-600");
+          btn.classList.remove("text-purple-700");
+          btn.classList.remove("active");
           btn.classList.add("text-slate-600");
         });
 
@@ -972,7 +974,8 @@ onchange="updateKas('${row.id}','${bulan}',this.value)"
         );
         if (activeBtn) {
           activeBtn.classList.remove("text-slate-600");
-          activeBtn.classList.add("text-blue-600");
+          activeBtn.classList.add("text-purple-700");
+          activeBtn.classList.add("active");
         }
 
         if (page === "pemasukan") {
@@ -1202,7 +1205,7 @@ Hapus
     `,
           icon: "info",
           confirmButtonText: "Saya Memahami",
-          confirmButtonColor: "#4f46e5",
+          confirmButtonColor: "#7c3aed",
 
           // 🔥 RESPONSIVE WIDTH
           width: "90%",

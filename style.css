@@ -1,17 +1,338 @@
- body {
-            background-color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        /* Sticky Header for Admin Table */
-        th { position: sticky; top: 0; z-index: 10; }
+:root {
+    --purple-950: #24134f;
+    --purple-800: #4c1d95;
+    --purple-700: #6521b7;
+    --purple-600: #7c3aed;
+    --purple-100: #f0eaff;
+    --orange-500: #f97316;
+    --orange-400: #fb923c;
+    --orange-100: #fff1e6;
+    --ink: #201b2c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 12% 12%, rgba(124, 58, 237, 0.13), transparent 24rem),
+        radial-gradient(circle at 88% 82%, rgba(249, 115, 22, 0.12), transparent 22rem),
+        linear-gradient(145deg, #faf9ff 0%, #fffaf6 100%);
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(124, 58, 237, 0.10);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(76, 29, 149, 0.12), 0 8px 24px rgba(45, 27, 74, 0.06);
+}
+
+button,
+input {
+    transition: all 180ms ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(249, 115, 22, 0.22);
+    outline-offset: 2px;
+}
+
+/* Landing and authentication */
+#view-landing,
+#view-login-user,
+#view-login-admin {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.14), transparent 18rem),
+        radial-gradient(circle at 82% 78%, rgba(249, 115, 22, 0.16), transparent 16rem);
+}
+
+#view-landing .glass-card,
+#view-login-user .glass-card,
+#view-login-admin .glass-card {
+    border-radius: 24px;
+}
+
+#view-landing .glass-card {
+    position: relative;
+    overflow: hidden;
+}
+
+#view-landing .glass-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -100px;
+    top: -110px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--purple-600), var(--orange-500));
+    opacity: 0.12;
+}
+
+#view-landing .glass-card > div:first-child {
+    background: linear-gradient(145deg, var(--purple-100), var(--orange-100));
+    color: var(--purple-700);
+    box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.08), 0 12px 30px rgba(124, 58, 237, 0.12);
+}
+
+#view-landing button:first-of-type {
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    color: var(--purple-700);
+    background: #fff;
+}
+
+#view-landing button:first-of-type:hover {
+    border-color: var(--purple-600);
+    background: var(--purple-100);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12);
+}
+
+#view-landing button:last-of-type {
+    border: 0;
+    background: linear-gradient(135deg, var(--purple-700), var(--purple-950));
+    box-shadow: 0 12px 26px rgba(76, 29, 149, 0.22);
+}
+
+#view-landing button:last-of-type:hover {
+    background: linear-gradient(135deg, var(--purple-600), var(--orange-500));
+    transform: translateY(-2px);
+}
+
+#view-login-user h2,
+#view-login-admin h2 {
+    color: var(--purple-950);
+}
+
+#view-login-user input,
+#view-login-admin input {
+    border: 1px solid #e8e3f1;
+    background: #fbfaff;
+}
+
+#view-login-user input:focus,
+#view-login-admin input:focus {
+    border-color: var(--purple-600);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.10);
+}
+
+#view-login-user button:last-of-type {
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-800));
+    box-shadow: 0 12px 24px rgba(124, 58, 237, 0.20);
+}
+
+#view-login-admin button:last-of-type {
+    background: linear-gradient(135deg, var(--purple-800), var(--purple-950));
+    box-shadow: 0 12px 24px rgba(76, 29, 149, 0.20);
+}
+
+/* User dashboard */
+#view-dashboard-user {
+    background:
+        radial-gradient(circle at 50% -10%, rgba(124, 58, 237, 0.14), transparent 28rem),
+        linear-gradient(145deg, #faf9ff, #fffaf6);
+}
+
+#view-dashboard-user .glass-card {
+    border-radius: 24px;
+}
+
+#view-dashboard-user .glass-card > div:first-child {
+    background: linear-gradient(135deg, var(--purple-800), var(--purple-600) 70%, var(--orange-500));
+}
+
+#view-dashboard-user .glass-card > div:first-child button {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+#view-dashboard-user .grid > div {
+    border: 1px solid rgba(124, 58, 237, 0.08);
+    border-radius: 16px;
+}
+
+/* Admin shell */
+#view-dashboard-admin header {
+    background:
+        linear-gradient(120deg, rgba(36, 19, 79, 0.98), rgba(76, 29, 149, 0.96)),
+        var(--purple-950);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#view-dashboard-admin header .bg-indigo-600 {
+    background: linear-gradient(135deg, var(--orange-400), var(--orange-500));
+    box-shadow: 0 8px 18px rgba(249, 115, 22, 0.24);
+}
+
+#view-dashboard-admin header input {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+#view-dashboard-admin header input:focus {
+    border-color: var(--orange-400);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+}
+
+#view-dashboard-admin nav {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #eeeaf5;
+}
+
+.admin-nav {
+    position: relative;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: all 180ms ease;
+}
+
+.admin-nav:hover,
+.admin-nav.active {
+    color: var(--purple-700);
+    background: var(--purple-100);
+}
+
+.admin-nav.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: -13px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--purple-600), var(--orange-500));
+}
+
+#view-dashboard-admin main {
+    background: linear-gradient(145deg, #faf9ff 0%, #fffaf6 100%);
+}
+
+#admin-page-dashboard .grid > div,
+#admin-page-pemasukan .bg-white,
+#admin-page-pengeluaran .bg-white {
+    border-radius: 16px;
+}
+
+#admin-page-dashboard .grid > div {
+    border: 1px solid #eeeaf5;
+    box-shadow: 0 8px 24px rgba(76, 29, 149, 0.06);
+}
+
+#admin-page-dashboard .grid > div:nth-child(1) {
+    border-top: 4px solid var(--purple-600);
+}
+
+#admin-page-dashboard .grid > div:nth-child(2) {
+    border-top: 4px solid var(--orange-500);
+}
+
+#admin-page-dashboard .grid > div:nth-child(3) {
+    border-top: 4px solid #ef4444;
+}
+
+#admin-page-dashboard .grid > div:nth-child(4) {
+    border-top: 4px solid var(--purple-800);
+}
+
+#admin-page-dashboard input,
+#admin-page-pemasukan input,
+#admin-page-pengeluaran input {
+    border: 1px solid #e8e3f1;
+    background: #fbfaff;
+    border-radius: 10px;
+}
+
+#admin-page-dashboard input:focus,
+#admin-page-pemasukan input:focus,
+#admin-page-pengeluaran input:focus {
+    border-color: var(--purple-600);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.09);
+    outline: none;
+}
+
+#admin-page-dashboard button[onclick="tambahAnggota()"],
+#admin-page-pemasukan button[onclick="tambahPemasukan()"] {
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-800));
+    border: 0;
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.16);
+}
+
+#admin-page-pengeluaran button[onclick="tambahPengeluaran()"] {
+    background: linear-gradient(135deg, var(--orange-400), var(--orange-500));
+    border: 0;
+    box-shadow: 0 8px 18px rgba(249, 115, 22, 0.16);
+}
+
+#admin-page-pemasukan .bg-green-50 {
+    background: linear-gradient(135deg, #f5f0ff, #fff5ec);
+    border: 1px solid #e8defa;
+}
+
+#admin-page-pemasukan #saldo-kas-pemasukan {
+    color: var(--purple-800);
+}
+
+#admin-page-pengeluaran .bg-red-50 {
+    background: linear-gradient(135deg, #fff5ec, #f7f1ff);
+    border: 1px solid #f2dfce;
+}
+
+#admin-page-pengeluaran #saldo-kas-pengeluaran {
+    color: var(--orange-500);
+}
+
+thead {
+    background: #faf8fd !important;
+}
+
+tbody tr {
+    transition: background 160ms ease;
+}
+
+tbody tr:hover {
+    background: #fcfaff;
+}
+
+#admin-table-head th {
+    background: linear-gradient(180deg, #faf8fd, #f7f3fc);
+    color: #5b4b70;
+    border-bottom: 1px solid #ebe5f3;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5f3f8;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d5cce5;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b8a8d1;
+}
